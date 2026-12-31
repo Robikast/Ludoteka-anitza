@@ -61,7 +61,7 @@ html{scroll-padding-top:16px}
     <button type="button" class="nv" id="goHome"><span>Hasiera</span><small>Eskaintza</small></button>
     <button type="button" class="nv" id="goProg"><span>Gure programa</span><small id="geCnt">Sortu</small></button>
     <button type="button" class="nv" id="goEli"><span>Tailerrak</span><small>Elikadura · Irakurketa</small></button>
-    <button type="button" class="nv" id="goTxa"><span>Txangoak</span><small>Hondartza eta itsasoa</small></button>
+    <button type="button" class="nv" id="goTxa"><span>Txangoak</span><small>Hondartza · Abentura</small></button>
     <button type="button" class="nv" id="goAdmin" hidden><span>Administrazioa</span><small>Kudeaketa</small></button>
   </nav>
   <div class="sdiv"></div>
@@ -570,9 +570,10 @@ html{scroll-padding-top:16px}
 <section id="p-txa" hidden>
  <header class="band eliH"><div class="wrap">
   <a href="#" class="eliBk">← Hasiera</a>
-  <p class="kk3"><i></i>Hondartza eta itsasoa · HH4–LH6</p>
+  <p class="kk3"><i></i><span id="txaKk">Hondartza eta itsasoa · HH4–LH6</span></p>
   <h1>Txangoak</h1>
-  <p class="lema">Uhinak, harea eta itsas natura: osatu zuen txangoa jarduerak aukeratuz.</p>
+  <p class="lema" id="txaLema"></p>
+  <div class="eliBar"><div class="eliSeg" role="group" aria-label="Helmuga"><button type="button" data-td="hondartza" aria-pressed="true">Hondartza eta itsasoa</button><button type="button" data-td="abentura" aria-pressed="false">Abentura-parkea</button></div></div>
  </div></header>
  <nav class="eliT" aria-label="Txangoen atalak"><div class="sc" role="tablist" id="txaTabs"></div></nav>
  <div class="band eliB" id="txaB"><div class="wrap" id="txaW" aria-live="polite"></div></div>
@@ -1403,7 +1404,7 @@ const ER=[
  {id:'ludoteka',n:'Ludoteka',d:'Jolasaren bidezko tailerrak urte osoan, HH4tik LH6ra, adin bakoitzari egokituta.',c:'#ff6a5c',g:'linear-gradient(135deg,#ffc23d 0%,#ff7a45 45%,#ff4f8b 100%)',p:'M3 11l9-7 9 7M5 9.5V20h14V9.5M9.5 20v-5.5h5V20',a:CAT.areas.map(x=>x.id)},
  {id:'udalekuak',n:'Udalekuak',d:'Gabonetan, Aste Santuan eta udan, astebeteko udalekuak eskaintzen ditugu: jolasa, sormena, natura eta lagunartea uztartzen dituzten plan tematikoak, adin bakoitzari egokituak.',c:'#14b3c4',g:'linear-gradient(135deg,#3ee6a8 0%,#17c3d6 50%,#3b7cf5 100%)',p:'M12 4L3 20h18zM12 4v16M8.5 20L12 14l3.5 6M18 3.5a1.5 1.5 0 1 0 0 .01',a:CAT.areas.map(x=>x.id).filter(id=>UDA.plans.some(p=>p.ar.includes(id)))},
  {id:'tailerrak',n:'Tailerrak',d:'Gai zehatz bat sakon lantzeko tailer bereziak, HH5etik LH6ra: Elikadura tailerra eta Irakurketa tailerra. Maila bakoitzak bere saioak, jolasak, fitxak eta ebaluazioa ditu.',c:'#7a52c9',g:'linear-gradient(135deg,#a3e05f 0%,#1fbf8f 38%,#8863d4 72%,#5356ba 100%)',p:'M4 5h7v14H4zM13 5h7v14h-7zM6.5 9h2M15.5 9h2M6.5 12h2M15.5 12h2',a:[]},
- {id:'txangoak',n:'Txangoak',d:'Hondartzako eta itsasoko txangoak: surfa, stand up paddle, kayaka, snorkela, urpekaritza-bataiatzea, marea-putzuak eta hondartza-jolasak. Aukeratu jarduerak eta osatu zuen eskaintza.',c:'#1593b8',g:'linear-gradient(135deg,#6fd6e8 0%,#1aa6c4 50%,#1d5fa8 100%)',p:'M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8z',a:[]}
+ {id:'txangoak',n:'Txangoak',d:'Bi helmuga: hondartza eta itsasoa (surfa, SUP, kayaka, snorkela) eta abentura-parkea (zuhaitz-zirkuituak, tirolinak, eskalada, orientazioa). Aukeratu jarduerak eta osatu zuen eskaintza.',c:'#1593b8',g:'linear-gradient(135deg,#6fd6e8 0%,#1aa6c4 50%,#1d5fa8 100%)',p:'M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8z',a:[]}
 ];
 const TE=[
  {id:'elikadura',n:'Elikadura tailerra',d:'Elikadura-hezkuntzako tailerra: zentzumenak, jatorria, ohiturak, etiketak eta jasangarritasuna, jolasekin eta errezeta seguruekin.',c:'#0f9b6e',g:'linear-gradient(135deg,#a3e05f 0%,#1fbf8f 50%,#0f7f78 100%)',p:'M12 21c-4.5 0-8-3.4-8-8 0-3.6 2.6-6 5.4-6 1.2 0 2 .4 2.6.8.6-.4 1.4-.8 2.6-.8 2.8 0 5.4 2.4 5.4 6 0 4.6-3.5 8-8 8zM12 7.8c0-2.4 1.2-4.2 3.6-4.8',st:'7 maila · 28 saio · 14 jolas',a:[]},
@@ -1436,7 +1437,7 @@ const drawHome=()=>{const a=VA&&CAT.areas.find(x=>x.id===VA);const e=VE&&EK[VE];
  bk.textContent=(a||pl)&&e?'← '+e.n:'← Hasiera';
  const t=document.getElementById('offT');
  if(!e&&!a){t.textContent='Ezagutu gure eskaintza';
-  oc.innerHTML='<p class="offP"><span>Ikusi tailerrak eta ekintzak. Zuen programa osatzeko, sartu <b>Gure programa</b> atalean.</span><button type="button" class="offB" data-goprog="1">Gure programa →</button></p><div class="erg">'+ER.map((x,i)=>{const ar=x.a.filter(id=>K[id]);const nt=W.filter(w=>ar.includes(w.k)).length;return `<button type="button" class="erb" ${x.id==='txangoak'?'data-eli="txangoak"':`data-e="${x.id}"`} style="--k:${x.c};--g:${x.g||x.c};--n:${i}"><span class="arw" aria-hidden="true">${eico(x,'wm')}</span>${eico(x)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><span class="ft"><span class="mt">${x.id==='txangoak'?TXA.length+' jarduera · 3 formatu':x.id==='tailerrak'?TE.length+' tailer · 7 maila bakoitzak':x.id==='udalekuak'?UDA.plans.length+' plan · '+ar.length+' arlo':ar.length?ar.length+' arlo · '+nt+' tailer':'Arloak gehitzeko prest'}</span>${arrow}</span></button>`}).join('')+'</div>';return}
+  oc.innerHTML='<p class="offP"><span>Ikusi tailerrak eta ekintzak. Zuen programa osatzeko, sartu <b>Gure programa</b> atalean.</span><button type="button" class="offB" data-goprog="1">Gure programa →</button></p><div class="erg">'+ER.map((x,i)=>{const ar=x.a.filter(id=>K[id]);const nt=W.filter(w=>ar.includes(w.k)).length;return `<button type="button" class="erb" ${x.id==='txangoak'?'data-eli="txangoak"':`data-e="${x.id}"`} style="--k:${x.c};--g:${x.g||x.c};--n:${i}"><span class="arw" aria-hidden="true">${eico(x,'wm')}</span>${eico(x)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><span class="ft"><span class="mt">${x.id==='txangoak'?Object.keys(TXD).length+' helmuga · '+Object.values(TXD).reduce((n,d)=>n+d.A.length,0)+' jarduera':x.id==='tailerrak'?TE.length+' tailer · 7 maila bakoitzak':x.id==='udalekuak'?UDA.plans.length+' plan · '+ar.length+' arlo':ar.length?ar.length+' arlo · '+nt+' tailer':'Arloak gehitzeko prest'}</span>${arrow}</span></button>`}).join('')+'</div>';return}
  if(pl){t.innerHTML=`<span class="arT" style="--k:${pl.c}"><span class="ic" style="--k:${pl.c}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${pl.p}"/></svg></span><span>${esc(pl.n)}</span></span>`;drawPlan(pl);return}
  if(!a){t.innerHTML=`<span class="arT" style="--k:${e.c}">${eico(e)}<span>${esc(e.n)}</span></span>`;if(e.id==='udalekuak'){drawUda(e);return}
   if(e.id==='tailerrak'){oc.innerHTML='<p class="offP"><span>Gai bat sakon lantzeko tailer bereziak, ludotekako eta udalekuetako eskaintzatik aparte. Maila bakoitzak hezitzailearen eta ikaslearen ikuspegiak ditu.</span></p><div class="erg">'+TE.map((x,i)=>`<button type="button" class="erb" data-eli="${x.id}" style="--k:${x.c};--g:${x.g};--n:${i}"><span class="arw" aria-hidden="true">${eico(x,'wm')}</span>${eico(x)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><span class="ft"><span class="mt">${esc(x.st)}</span>${arrow}</span></button>`).join('')+'</div>';return}
@@ -1765,14 +1766,20 @@ document.getElementById('irkW').addEventListener('click',e=>{const t=e.target;
  const bb=t.closest('[data-bib]');if(bb){e.preventDefault();iGo('bibliografia');setTimeout(()=>{const el=document.getElementById('ib-'+bb.dataset.bib);if(el){el.scrollIntoView({block:'center'});el.style.boxShadow='0 0 0 3px var(--e)';setTimeout(()=>el.style.boxShadow='',2200)}},60);return}
  const an=t.closest('[data-anc]');if(an){e.preventDefault();const el=document.getElementById(an.dataset.anc);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}});
 
-/* ===== Txangoak: hondartza eta itsasoa · eskaintza-sortzailea ===== */
+/* ===== Txangoak: hondartza eta abentura-parkea · eskaintza-sortzailea ===== */
 const TXG=[
  {id:'t',n:'Txikiak',r:'HH4–HH5 · 4–5 urte',ratio:'1 hezitzaile 6 haurreko'},
  {id:'e',n:'Ertainak',r:'LH1–LH2 · 6–8 urte',ratio:'1 hezitzaile 8 haurreko'},
  {id:'h',n:'Handiak',r:'LH3–LH4 · 8–10 urte',ratio:'1 hezitzaile 10 haurreko'},
  {id:'n',n:'Nagusiak',r:'LH5–LH6 · 10–12 urte',ratio:'1 hezitzaile 10 haurreko'}];
-const TXK={ura:['Uretako jarduerak','#1593b8'],hon:['Hondartzako jarduerak','#d9a417'],nat:['Natura eta itsas ondarea','#2f9e6b']};
-const TXA=[
+const TXF={goiz:{n:'Goiz-erdia',h:'9:30–13:30',s:['10:00–11:30','11:45–13:00'],x:'Iritsiera 9:30 · Hamaiketakoa 11:30 · Itzulera 13:30'},
+ egun:{n:'Egun osoa',h:'9:30–17:00',s:['10:00–11:30','11:45–13:00','14:30–15:45','15:45–16:45'],x:'Iritsiera 9:30 · Bazkaria 13:00–14:30 · Itzulera 17:00'},
+ bi:{n:'Bi egun (aterpetxean lo)',h:'1. eguna 9:30 – 2. eguna 17:00',s:['1. eguna 10:00–11:30','1. eguna 11:45–13:00','1. eguna 15:00–16:30','1. eguna 17:00–18:15','2. eguna 10:00–11:30','2. eguna 11:45–13:00','2. eguna 14:30–16:00'],x:'Afaria, gaueko jolasa eta lo aterpetxean · 2. eguneko itzulera 17:00'}};
+const TXD={
+ hondartza:{n:'Hondartza eta itsasoa',sub:'Hondartza eta itsasoa · HH4–LH6',lema:'Uhinak, harea eta itsas natura: osatu zuen txangoa jarduerak aukeratuz.',c:'#1593b8',first:'ura',
+ intro:'Egun bateko edo bi eguneko txangoak itsasertzean, HH4tik LH6ra. Uretako kirolak (surfa, SUP, kayaka, snorkela eta urpekaritza-bataiatzea), hondartzako jolasak eta itsas natura, adin bakoitzari egokituta. Eskaintza zuk osatzen duzu: aukeratu adin-taldeak, formatua eta jarduerak, eta bidali eskaera.',
+ K:{ura:['Uretako jarduerak','#1593b8'],hon:['Hondartzako jarduerak','#d9a417'],nat:['Natura eta itsas ondarea','#2f9e6b']},
+ A:[
  {id:'surf',k:'ura',n:'Surf-bataiatzea',min:1,dur:'90 min',ur:1,ico:'M3 17c3 0 3-2 6-2s3 2 6 2 3-2 6-2M6 13c2-6 8-9 13-9-1 5-5 9-13 9z',
   d:'Lehen urratsak surfean: oreka hondarrean, uhinen irakurketa, aparra-uhinetan arraunean eta lehen zutitzeak. Taula bigunak (softboard) eta neoprenoa.',
   hel:['Itsasoa ezagutu eta errespetatu: uhinak, korronteak eta banderak.','Oreka eta koordinazioa.','Konfiantza eta autonomia uretan.'],
@@ -1839,107 +1846,204 @@ const TXA=[
   seg:'Itzalean; eguzki-orduak saihestu; jarrerak egokituta.',alt:''},
  {id:'hondo',k:'hon',n:'Hondartza-jolas kooperatiboak',min:0,dur:'45 min',ur:0,ico:'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-4 2-6 5-6s5 2 5 6M11 20c0-4 2-6 5-6s5 2 5 6',
   d:'Paraxuta, ur-garraio jolasak eta harrapaketa lagunkoiak harea gainean. Uretako jarduerarik ezin denean ordezko ona.',
-  hel:['Lankidetza.','Mugimendua.','Talde-kohesioa.'],seg:'Ura eta itzala; txanda laburrak.',alt:''}];
-const TXF={goiz:{n:'Goiz-erdia',h:'9:30–13:30',s:['10:00–11:30','11:45–13:00'],x:'Iritsiera 9:30 · Hamaiketakoa 11:30 · Itzulera 13:30'},
- egun:{n:'Egun osoa',h:'9:30–17:00',s:['10:00–11:30','11:45–13:00','14:30–15:45','15:45–16:45'],x:'Iritsiera 9:30 · Bazkaria 13:00–14:30 · Itzulera 17:00'},
- bi:{n:'Bi egun (aterpetxean lo)',h:'1. eguna 9:30 – 2. eguna 17:00',s:['1. eguna 10:00–11:30','1. eguna 11:45–13:00','1. eguna 15:00–16:30','1. eguna 17:00–18:15','2. eguna 10:00–11:30','2. eguna 11:45–13:00','2. eguna 14:30–16:00'],x:'Afaria, gaueko jolasa eta lo aterpetxean · 2. eguneko itzulera 17:00'}};
-const TXX=[['bus','Autobusa (joan-etorria)'],['bazk','Bazkaria hornitzailearen bidez'],['gela','Aldagelak eta dutxak'],['fam','Familientzako amaierako saioa'],['bplan','B plana lehorrean (eguraldi txarrerako)'],['arg','Argazki-txostena (baimenekin)']];
-const TXP=[
+  hel:['Lankidetza.','Mugimendua.','Talde-kohesioa.'],seg:'Ura eta itzala; txanda laburrak.',alt:''}],
+ X:[['bus','Autobusa (joan-etorria)'],['bazk','Bazkaria hornitzailearen bidez'],['gela','Aldagelak eta dutxak'],['fam','Familientzako amaierako saioa'],['bplan','B plana lehorrean (eguraldi txarrerako)'],['arg','Argazki-txostena (baimenekin)']],
+ P:[
  {id:'p1',n:'Itsasoaren abentura',d:'Uhinak eta harea: surfa, marea-putzuak eta harea-eskulturak.',a:['surf','marea','harea','yoga'],f:'egun'},
  {id:'p2',n:'Ur lasaiak',d:'SUP, kayaka eta snorkela, ur babestuetan.',a:['sup','kayak','snork','hondo'],f:'egun'},
  {id:'p3',n:'Hondartza berdea',d:'Zientzia eta zaintza: garbiketa, ekosistema eta kometak.',a:['garbi','marea','kometa','olinp'],f:'egun'},
- {id:'p4',n:'Goiz txikia',d:'Txikientzat: marea-putzuak eta harea-jolasak, goiz-erdian.',a:['marea','harea'],f:'goiz',g:['t']}];
-const TXSEG=[
+ {id:'p4',n:'Goiz txikia',d:'Txikientzat: marea-putzuak eta harea-jolasak, goiz-erdian.',a:['marea','harea'],f:'goiz',g:['t']}],
+ SEG:[
  ['Hornitzaile homologatuak','Uretako jarduerak tituludun monitoreekin eta asegurudun enpresekin bakarrik (erantzukizun zibila eta istripu-asegurua). Eskatu tituluak eta aseguru-ziurtagiriak.'],
  ['Igeriketa-gaitasuna','Uretako jardueretarako, familiek adierazitako igeriketa-maila (gutxienez 25 m). Ur sakonetan, txaleko flotagarria beti.'],
  ['Ratioak','Lehorrean: 1:6 (txikiak), 1:8 (ertainak), 1:10 (handiak eta nagusiak). Uretan: monitore espezializatua 1:6–1:8, gehi ludotekako hezitzaileak ertzean.'],
  ['Itsasoa eta eguraldia','Marea-taula, uhin-iragarpena eta banderak aurretik begiratu. Bandera gorria edo ekaitza bada, B plana lehorrean.'],
  ['Eguzkia eta beroa','Krema (SPF 50), kapela, ur-botila eta itzala. Uretako jarduerak goizean edo arratsalde-erdian; 12:00–16:00 bitartean, itzalean.'],
  ['Baimenak eta osasuna','Familien baimena, osasun-fitxa (alergiak, botikak) eta irudi-baimena. Botikina eta larrialdi-protokoloa (112).'],
- ['Ingurunea errespetatu','Ez atera animaliarik ez landarerik; hondakinak etxera; dunetan bideetatik.']];
-let TXS={g:['e','h'],f:'egun',a:[],x:['bus','bplan'],n:25,iz:''};
-try{const v=JSON.parse(localStorage.getItem('txa-sel')||'null');if(v&&typeof v==='object')TXS=Object.assign(TXS,v)}catch(e){}
-const txSave=()=>{try{localStorage.setItem('txa-sel',JSON.stringify(TXS))}catch(e){}};
+ ['Ingurunea errespetatu','Ez atera animaliarik ez landarerik; hondakinak etxera; dunetan bideetatik.']],
+ ANT:[['Aurretik',['Data eta B data aukeratu (ekaina–iraila, marea-taulari begira).','Hornitzaileak eta aseguruak baieztatu.','Familien baimenak, osasun-fitxak eta igeriketa-maila bildu.','Autobusa eta bazkaria erreserbatu.']],
+  ['Egunean bertan',['Iritsiera eta zerrenda; taldeak eta koloreak (kamisetak edo zintak).','Segurtasun-azalpena: banderak, mugak eta biltzeko lekua.','Ura, krema eta itzala ordu oro.','Uretako jardueren ondoren, aldagelak eta arropa lehorra.']],
+  ['Familientzat: zer eraman',['Bainujantzia jantzita, eskuoihala eta arropa lehorra.','Eguzki-krema, kapela eta eguzkitako betaurrekoak.','Ur-botila eta hamaiketakoa (eta bazkaria, behar bada).','Uretako oinetakoak edo sandalia itxiak.']],
+  ['Ondoren',['Familiei laburpena eta argazkiak (baimenekin).','Haurren balorazioa: zer gustatu zaie eta zer ikasi dute.','Ludotekan jarraipena: Kometa, Natura edo Biodibertsitate tailerrak.']]]},
+ abentura:{n:'Abentura-parkea',sub:'Basoa eta abentura · HH4–LH6',lema:'Zuhaitzetan, basoan eta lurrean: osatu zuen abentura-eguna jarduerak aukeratuz.',
+ c:'#3f8f3a',first:'abe',
+ intro:'Egun bateko edo bi eguneko txangoak abentura-parke batera, basoan: zuhaitzetako zirkuituak eta tirolinak, eskalada, arku-tiroa, orientazioa, talde-jolasak eta natura-ibilbideak, adin bakoitzari egokituta. Eskaintza zuk osatzen duzu: aukeratu adin-taldeak, formatua eta jarduerak, eta bidali eskaera.',
+ K:{abe:['Zuhaitzetako abentura','#3f8f3a'],kir:['Jolasak eta erronkak','#d9822b'],nat:['Natura eta ondarea','#2f7fa8']},
+ A:[
+ {id:'mini',k:'abe',n:'Zuhaitz-zirkuitu txikia',min:0,dur:'60 min',hgt:'0,90 m',ico:'M4 20V9l4-5 4 5v11M12 20V11l4-5 4 5v9M4 13h16',
+  d:'Lurretik gertu dagoen zirkuitua (metro bat inguru): zubi zintzilikariak, sareak, enborrak eta tirolina txikia, bizi-lerro jarraituarekin.',
+  hel:['Oreka eta koordinazioa.','Beldurra kudeatu eta konfiantza irabaztea.','Arauak eta segurtasun-ekipoa ezagutzea.'],
+  seg:'Arnesa eta bizi-lerro jarraitua; monitoreak lurrean eta zirkuituan; altuera eta adin minimoak hornitzailearen araberakoak.',alt:''},
+ {id:'erdi',k:'abe',n:'Zuhaitz-zirkuitu ertaina',min:1,dur:'90 min',hgt:'1,10 m',ico:'M3 20V8l4-5 4 5v12M13 20V8l4-5 4 5v12M3 12h18M7 16h10',
+  d:'Hainbat metroko altueran: pasabide zailagoak, Tarzan-sokak eta tirolinak. Talde txikietan, txandaka.',
+  hel:['Erronka pertsonala eta autonomia.','Lagunei laguntzea eta animatzea.','Gorputzaren kontrola altueran.'],
+  seg:'Arnesa, kaskoa eta bizi-lerro jarraitua; segurtasun-azalpena eta proba-pista hasi aurretik; 1:8.',alt:'mini'},
+ {id:'handi',k:'abe',n:'Zirkuitu handia eta tirolina luzeak',min:2,dur:'90 min',hgt:'1,30 m',ico:'M3 4l18 8M6 5.5v3M12 8v3M18 10.5v3M3 20h18',
+  d:'Parkeko zirkuitu altuenak eta tirolina luzeak. Erronka handiagoa, nagusientzat.',
+  hel:['Autokontrola eta erabakiak.','Lankidetza eta laguntza.','Erronkaren ondorengo hausnarketa.'],
+  seg:'Altuera eta pisu minimoak; kaskoa; monitore tituludunak; bertigoa edo osasun-oharrak aurretik jakinarazi.',alt:'erdi'},
+ {id:'tiro',k:'abe',n:'Tirolina erraldoia',min:2,dur:'45 min',hgt:'1,30 m',ico:'M2 5l20 6M14 8.5l-1 5h3zM2 20h20',
+  d:'Tirolina luze bakarra, haranaren gainetik edo zuhaitz artean. Esperientzia bizia, talde osoak elkarri animatuz.',
+  hel:['Beldurra kudeatzea.','Taldearen babesa.','Momentua gozatzea.'],
+  seg:'Arnesa eta kaskoa; monitorea irteeran eta helmugan; pisu-mugak.',alt:'mini'},
+ {id:'roko',k:'abe',n:'Eskalada-horma (rokodromoa)',min:1,dur:'60 min',hgt:'',ico:'M5 21V3h14v18M9 7h1M14 9h1M9 12h1M13 15h1M10 18h1',
+  d:'Eskalada-horma ibilbide errazekin eta zailekin, soka goitik (top-rope). Bikoteka, monitorearen kontrolpean.',
+  hel:['Indarra eta malgutasuna.','Arazoak ebaztea: zein heldulekutara?','Konfiantza bikotekidearengan.'],
+  seg:'Arnesa eta kaskoa; monitoreak segurtatzen du soka; behealdean babes-zorua.',alt:'gim'},
+ {id:'rapel',k:'abe',n:'Rapel-hastapena',min:3,dur:'60 min',hgt:'',ico:'M12 2v20M8 6h8M9 12c2 0 2 4 4 4',
+  d:'Horma edo plataforma batetik sokaz jaitsi, teknika oinarrizkoarekin eta monitorearen segurtasun-sokarekin.',
+  hel:['Teknika eta kontzentrazioa.','Konfiantza.','Mendiko jardueren hastapena.'],
+  seg:'Soka bikoitza (segurtasunekoa monitorearen esku); kaskoa; altuera txikia hasieran.',alt:'roko'},
+ {id:'arku',k:'kir',n:'Arku-tiroa',min:1,dur:'60 min',hgt:'',ico:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h9',
+  d:'Hastapen-saioa arku eta gezi seguruekin: jarrera, arnasketa eta jomugak. Txikienentzat ventosa-geziak.',
+  hel:['Kontzentrazioa eta lasaitasuna.','Koordinazioa.','Arauak eta txandak errespetatzea.'],
+  seg:'Tiro-eremu itxia eta seinaleztatua; monitorearen aginduz bakarrik; inor ez jomugen aldean.',alt:'gim'},
+ {id:'laser',k:'kir',n:'Laser-taga basoan',min:2,dur:'60 min',hgt:'',ico:'M3 12h10l3-3h5v6h-5l-3-3M7 12v4',
+  d:'Talde-jolasa argi-infragorriko gailuekin: bandera-harrapaketa eta misioak basoan. Ez du minik egiten, ez du pinturarik.',
+  hel:['Estrategia eta komunikazioa taldean.','Joko garbia.','Mugimendua basoan.'],
+  seg:'Eremu mugatua; arauak argi; korrika kontrolatua; jolas-denbora laburrak eta ura.',alt:'gim'},
+ {id:'orient',k:'kir',n:'Orientazio-lasterketa',min:1,dur:'60 min',hgt:'',ico:'M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  d:'Mapa eta iparrorratzarekin basoko kontrol-puntuak aurkitu, taldeka. Txikientzat irudi-mapa.',
+  hel:['Mapa-irakurketa eta orientazioa.','Talde-erabakiak.','Ingurunea ezagutzea.'],
+  seg:'Eremu itxia eta seinaleztatua; talde bakoitza helduarekin edo txistu batekin; biltzeko ordua.',alt:'gim'},
+ {id:'escape',k:'kir',n:'Basoko misterioa (escape naturala)',min:2,dur:'60 min',hgt:'',ico:'M6 10V7a6 6 0 0 1 12 0v3M5 10h14v11H5zM12 14v3',
+  d:'Basoan ezkutatutako arrastoak, asmakizunak eta kode-kutxak: taldeka misterioa ebatzi denboraren aurka.',
+  hel:['Pentsamendu logikoa.','Lankidetza eta rolak.','Irakurmena eta kalkulua jolasean.'],
+  seg:'Eremu mugatua; begirale bat kutxa bakoitzean.',alt:'gim'},
+ {id:'gim',k:'kir',n:'Gymkhana kooperatiboa',min:0,dur:'60 min',hgt:'',ico:'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-4 2-6 5-6s5 2 5 6M11 20c0-4 2-6 5-6s5 2 5 6',
+  d:'Probak taldeka: zakuak, soka, oreka-zubiak, ur-katea eta asmakizunak. Denok helmugara batera iristea da helburua.',
+  hel:['Lankidetza.','Mugimendua eta trebetasunak.','Talde-kohesioa.'],
+  seg:'Ura eta itzala; txanda laburrak; lur lauan.',alt:''},
+ {id:'herri',k:'kir',n:'Herri-kirol arinak',min:0,dur:'60 min',hgt:'',ico:'M4 20h16M7 20V10M17 20V10M7 12h10M10 6h4',
+  d:'Soka-tira, txingak (pisu arinekoak), lasterketak eta lokotx-biltzea, adinari egokituta.',
+  hel:['Euskal kultura eta jolasa.','Indarra eta koordinazioa.','Joko garbia.'],
+  seg:'Pisu arinak; beroketa; lurzoru egokia.',alt:''},
+ {id:'ibil',k:'nat',n:'Basoko interpretazio-ibilbidea',min:0,dur:'60 min',hgt:'',ico:'M12 3l6 9h-4l4 6H6l4-6H6zM12 18v3',
+  d:'Ibilbide gidatua: zuhaitzak eta hostoak ezagutu, soinuak entzun eta basoaren funtzioa ulertu (ura, oxigenoa, bizilekua).',
+  hel:['Basoko espezieak ezagutzea.','Behaketa eta galderak.','Ingurumena zaintzea.'],
+  seg:'Bide markatuetan; oinetako egokiak; ura eta kapela.',alt:''},
+ {id:'aztarna',k:'nat',n:'Animalien aztarnak',min:0,dur:'60 min',hgt:'',ico:'M8 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 21c-3 0-5-2-5-4s2-3 5-3 5 1 5 3-2 4-5 4z',
+  d:'Detektibe-jolasa: oinatzak, kumatxoak, jandako fruituak eta habiak bilatu eta identifikatu, irudi-fitxekin.',
+  hel:['Fauna ezagutzea.','Behaketa eta ondorioak.','Errespetua: ez ukitu, ez hartu.'],
+  seg:'Ez ukitu animaliarik ezta hondakinik; eskuak garbitu.',alt:''},
+ {id:'land',k:'nat',n:'Land art basoan',min:0,dur:'60 min',hgt:'',ico:'M4 20h16M7 20l3-6 2 3 3-5 2 8',
+  d:'Hostoak, adarrak, harriak eta ezpelak erabiliz arte efimeroa sortu taldeka, eta argazki-erakusketa egin.',
+  hel:['Sormena.','Material naturalak.','Talde-lana.'],
+  seg:'Material lurrean erorita dagoena bakarrik; ez moztu landarerik.',alt:''},
+ {id:'ondare',k:'nat',n:'Inguruko ondarea',min:0,dur:'90 min',hgt:'',ico:'M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6',
+  d:'Eskualdeko ondarea ezagutu: baserriak, burdinola edo meatzaritza-aztarnak, herriko historia (eskualdearen arabera).',
+  hel:['Tokiko historia.','Lanbideak eta paisaia.','Ondarea zaintzea.'],
+  seg:'Bisita gidatua; taldean.',alt:''},
+ {id:'yoga',k:'nat',n:'Yoga eta erlaxazioa basoan',min:0,dur:'45 min',hgt:'',ico:'M12 4a2 2 0 1 0 0 .1M12 8v6M6 11l6 3 6-3M8 21l4-7 4 7',
+  d:'Animalia-jarrerak, arnasketa eta erlaxazio gidatua zuhaitzen itzalean. Eguna lasai amaitzeko.',
+  hel:['Gorputzaren kontzientzia.','Lasaitasuna.','Ongizatea taldean.'],
+  seg:'Lur lau eta itzaltsua; esterilak edo mantak.',alt:''}],
+ X:[['bus','Autobusa (joan-etorria)'],['bazk','Bazkaria (jantokia edo piknik-gunea)'],['ater','Aterpetxea (bi egunetarako)'],['fam','Familientzako amaierako saioa'],['bplan','B plana estalpean (euria)'],['arg','Argazki-txostena (baimenekin)']],
+ P:[{id:'a1',n:'Basoko abentura',d:'Zuhaitz-zirkuitua, orientazioa eta gymkhana.',a:['erdi','orient','gim','yoga'],f:'egun'},
+    {id:'a2',n:'Txikien basoa',d:'Txikientzat: zirkuitu txikia, aztarnak eta jolasak, goiz-erdian.',a:['mini','aztarna'],f:'goiz',g:['t']},
+    {id:'a3',n:'Erronka handia',d:'Nagusientzat: zirkuitu handia, eskalada, arku-tiroa eta misterioa.',a:['handi','roko','arku','escape'],f:'egun',g:['h','n']},
+    {id:'a4',n:'Natura eta abentura',d:'Zirkuitua, interpretazio-ibilbidea eta land art.',a:['erdi','ibil','land','herri'],f:'egun'}],
+ SEG:[['Hornitzaile homologatuak','Abentura-jarduerak tituludun monitoreekin, ekipamendu homologatuarekin eta aseguruekin (erantzukizun zibila eta istripuak). Eskatu ziurtagiriak eta parkearen ikuskapenak.'],
+  ['Ekipoa','Arnesa, kaskoa eta bizi-lerro jarraitua (ez da inoiz deskonektatzen). Segurtasun-azalpena eta proba-pista hasi aurretik.'],
+  ['Adina, altuera eta pisua','Zirkuitu bakoitzak bere mugak ditu (adina, altuera, pisua). Hemen agertzen direnak orientagarriak dira: hornitzailearenak dira benetakoak.'],
+  ['Ratioak','Lehorrean: 1:6 (txikiak), 1:8 (ertainak), 1:10 (handiak eta nagusiak). Zirkuituetan, parkeko monitoreak gehi ludotekako hezitzaileak lurrean.'],
+  ['Eguraldia','Ekaitza edo haize handia bada, zirkuituak itxi egiten dira: B plana estalpean. Euritan, lurzoru irristakorra.'],
+  ['Arropa eta osasuna','Kirol-arropa eta oinetako itxiak; ilea bilduta; bitxirik ez. Bertigoa, alergiak (erleak, polena) edo osasun-oharrak aurretik jakinarazi.'],
+  ['Tiro-jarduerak','Arku-tiroa eta laser-taga eremu itxian eta monitorearen aginduz; arauak argi eta joko garbia.'],
+  ['Ingurunea errespetatu','Bideetatik; ez moztu landarerik; hondakinak etxera; isiltasuna eta errespetua faunarekiko.']],
+ ANT:[['Aurretik',['Parkearekin data, ordutegia eta taldeak adostu (B data barne).','Adin, altuera eta pisu minimoak egiaztatu taldeka.','Familien baimenak eta osasun-fitxak bildu.','Autobusa eta bazkaria erreserbatu.']],
+  ['Egunean bertan',['Iritsiera eta zerrenda; taldeak eta koloreak.','Segurtasun-azalpena eta ekipoa jantzi monitoreekin.','Txandak: zirkuituak eta lurreko jarduerak aldizka.','Ura eta atsedena ordu oro.']],
+  ['Familientzat: zer eraman',['Kirol-arropa erosoa eta oinetako itxiak.','Ordezko arropa eta txubaskeroa.','Ur-botila, hamaiketakoa (eta bazkaria, behar bada).','Eguzki-krema eta kapela.']],
+  ['Ondoren',['Familiei laburpena eta argazkiak (baimenekin).','Haurren balorazioa: erronkak eta lorpenak.','Ludotekan jarraipena: Natura, Biodibertsitatea edo Betiko jolasak.']]]},
+};
+const TXDEF=()=>({g:['e','h'],f:'egun',a:[],x:['bus','bplan'],n:25,iz:''});
+let TXSS={hondartza:TXDEF(),abentura:TXDEF()};
+try{const v=JSON.parse(localStorage.getItem('txa-sel2')||'null');if(v&&typeof v==='object')Object.keys(TXSS).forEach(k=>{if(v[k]&&typeof v[k]==='object')TXSS[k]=Object.assign(TXDEF(),v[k])})}catch(e){}
+let TDS='hondartza',TTAB='hasiera';
+const DX=()=>TXD[TDS];const ST=()=>TXSS[TDS];
+const txSave=()=>{try{localStorage.setItem('txa-sel2',JSON.stringify(TXSS))}catch(e){}};
 const TTABS=[['hasiera','Hasiera'],['osatu','Osatu eskaintza'],['jarduerak','Jarduerak'],['segurtasuna','Segurtasuna'],['antolaketa','Antolaketa eta familiak']];
-let TTAB='hasiera';
-const txA=id=>TXA.find(a=>a.id===id);
-const txMinG=()=>Math.min(...TXS.g.map(id=>TXG.findIndex(g=>g.id===id)).concat([9]));
-const showTxa=h=>{const sub=h==='txangoak'?'hasiera':h.slice(9);TTAB=TTABS.some(t=>t[0]===sub)?sub:'hasiera';
+const txA=id=>DX().A.find(a=>a.id===id);
+const txMinG=()=>Math.min(...ST().g.map(id=>TXG.findIndex(g=>g.id===id)).concat([9]));
+const showTxa=h=>{const p=h==='txangoak'?[]:h.slice(9).split('-');let d='hondartza',t=p[0]||'hasiera';if(TXD[p[0]]){d=p[0];t=p[1]||'hasiera'}
+ TDS=d;TTAB=TTABS.some(x=>x[0]===t)?t:'hasiera';
  ['home','p-x','p-zientzia','p-prog','p-admin','p-eli','p-irak'].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true});
  document.getElementById('p-txa').hidden=false;drawSide(null);
  ['goHome','goProg','goAdmin','goEli'].forEach(id=>document.getElementById(id).removeAttribute('aria-current'));document.getElementById('goTxa').setAttribute('aria-current','page');
  renderTxa();window.scrollTo(0,0)};
-const tGo=sub=>{const h='#txangoak'+(sub&&sub!=='hasiera'?'-'+sub:'');if(location.hash!==h)location.hash=h;else showTxa(h.slice(1))};
-const renderTxa=()=>{document.getElementById('txaTabs').innerHTML=TTABS.map(([k,n])=>`<button type="button" role="tab" data-et="${k}" aria-selected="${k===TTAB}">${esc(n)}</button>`).join('');
+const tGo=(sub,d)=>{d=d||TDS;const h='#txangoak'+(d!=='hondartza'||sub&&sub!=='hasiera'?'-'+d:'')+(sub&&sub!=='hasiera'?'-'+sub:'');if(location.hash!==h)location.hash=h;else showTxa(h.slice(1))};
+const renderTxa=()=>{const D=DX();const P=document.getElementById('p-txa');P.style.setProperty('--e',D.c);P.style.setProperty('--eg',TDS==='abentura'?'linear-gradient(135deg,#c7e77a 0%,#5fb24f 50%,#2f7a34 100%)':'linear-gradient(135deg,#6fd6e8 0%,#1aa6c4 50%,#1d5fa8 100%)');
+ document.getElementById('txaKk').textContent=D.sub;document.getElementById('txaLema').textContent=D.lema;
+ document.querySelectorAll('#p-txa [data-td]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.td===TDS)));
+ document.getElementById('txaTabs').innerHTML=TTABS.map(([k,n])=>`<button type="button" role="tab" data-et="${k}" aria-selected="${k===TTAB}">${esc(n)}</button>`).join('');
  const w=document.getElementById('txaW');w.innerHTML={hasiera:tHas,osatu:tOsa,jarduerak:tJar,segurtasuna:tSeg,antolaketa:tAnt}[TTAB]();
  const at=document.querySelector('#txaTabs [aria-selected=true]');if(at&&at.scrollIntoView)at.scrollIntoView({block:'nearest',inline:'center'})};
-const tIco=(a,c)=>`<span class="ii" style="background:${c||TXK[a.k][1]}">${esvg(a.ico)}</span>`;
-const tMin=a=>a.min?TXG[a.min].n+' taldetik aurrera ('+TXG[a.min].r.split(' · ')[0].split('–')[0]+')':'Adin guztietarako';
-const tHas=()=>`<h2>Hondartza eta itsasoa</h2><p class="sub">Egun bateko edo bi eguneko txangoak itsasertzean, HH4tik LH6ra. Uretako kirolak (surfa, SUP, kayaka, snorkela eta urpekaritza-bataiatzea), hondartzako jolasak eta itsas natura, adin bakoitzari egokituta. Eskaintza zuk osatzen duzu: aukeratu adin-taldeak, formatua eta jarduerak, eta bidali eskaera.</p>
- <ul class="est"><li><b>${TXA.length}</b><span>jarduera</span></li><li><b>3</b><span>formatu</span></li><li><b>4</b><span>adin-talde</span></li><li><b>${TXP.length}</b><span>proposamen prestatu</span></li></ul>
+const tIco=(a,c)=>`<span class="ii" style="background:${c||DX().K[a.k][1]}">${esvg(a.ico)}</span>`;
+const tMin=a=>(a.min?TXG[a.min].n+' taldetik aurrera ('+TXG[a.min].r.split(' · ')[0].split('–')[0]+')':'Adin guztietarako')+(a.ur?' · igeri jakin':'')+(a.hgt?' · altuera min. '+a.hgt+' (orientagarria)':'');
+const tHas=()=>{const D=DX(),S=ST();return `<h2>${esc(D.n)}</h2><p class="sub">${esc(D.intro)}</p>
+ <ul class="est"><li><b>${D.A.length}</b><span>jarduera</span></li><li><b>3</b><span>formatu</span></li><li><b>4</b><span>adin-talde</span></li><li><b>${D.P.length}</b><span>proposamen prestatu</span></li></ul>
  <h3>Proposamen prestatuak</h3><p class="sub">Sakatu bat abiapuntu gisa erabiltzeko; gero aldatu nahi duzuna.</p>
- <div class="eg">${TXP.map(p=>`<div class="ec txP"><h4>${esc(p.n)}</h4><p>${esc(p.d)}</p><div class="txIc">${p.a.map(id=>tIco(txA(id))).join('')}</div><p class="mt">${esc(TXF[p.f].n)} · ${p.a.map(id=>esc(txA(id).n)).join(' · ')}</p><button type="button" class="ebtn sm p" data-pk="${p.id}">Erabili proposamen hau →</button></div>`).join('')}</div>
- <h3 style="margin-top:26px">Jarduera-familiak</h3><div class="eg">${Object.entries(TXK).map(([k,[n,c]])=>`<div class="ec" style="border-top:6px solid ${c}"><h4>${esc(n)}</h4><p class="mt">${TXA.filter(a=>a.k===k).map(a=>esc(a.n)).join(' · ')}</p></div>`).join('')}</div>
- <p style="margin-top:20px"><button type="button" class="ebtn p" data-go="osatu">Osatu zuen eskaintza →</button></p>`;
-const tOsa=()=>{const F=TXF[TXS.f],mg=txMinG(),max=F.s.length;
- return `<h2>Osatu eskaintza</h2><p class="sub">Lau urratsetan: nor dator, zenbat denbora, zer jarduera eta zer zerbitzu. Laburpenak ordutegi-proposamena eta eskaera prestatzen ditu.</p>
- <section class="txS"><h3><span class="n">1</span>Adin-taldeak</h3><div class="txCh">${TXG.map(g=>`<button type="button" data-tg="${g.id}" aria-pressed="${TXS.g.includes(g.id)}"><b>${esc(g.n)}</b><small>${esc(g.r)}</small></button>`).join('')}</div>
-  <label class="txN">Parte-hartzaile kopurua (gutxi gorabehera) <input type="number" id="txNum" min="1" max="300" value="${TXS.n}" inputmode="numeric"></label></section>
- <section class="txS"><h3><span class="n">2</span>Formatua</h3><div class="txCh">${Object.entries(TXF).map(([k,f])=>`<button type="button" data-tf="${k}" aria-pressed="${TXS.f===k}"><b>${esc(f.n)}</b><small>${esc(f.h)} · ${f.s.length} jarduera arte</small></button>`).join('')}</div></section>
- <section class="txS"><h3><span class="n">3</span>Jarduerak <small class="mt">${TXS.a.length}/${max} aukeratuta</small></h3>
-  ${Object.entries(TXK).map(([k,[n,c]])=>`<h4 class="txK" style="--c:${c}">${esc(n)}</h4><div class="txL">${TXA.filter(a=>a.k===k).map(a=>{const on=TXS.a.includes(a.id),lo=a.min>mg&&TXS.g.length;return `<button type="button" class="txAc${on?' on':''}" data-ta="${a.id}" aria-pressed="${on}" style="--c:${c}">${tIco(a,c)}<span><b>${esc(a.n)}</b><small>${esc(a.dur)} · ${esc(tMin(a))}${a.ur?' · igeri jakin':''}</small>${lo?`<small class="txW">Talde txikienentzat ez: ordezko jarduera izango dute</small>`:''}</span><i aria-hidden="true">${on?'✓':'+'}</i></button>`}).join('')}</div>`).join('')}
+ <div class="eg">${D.P.map(p=>`<div class="ec txP"><h4>${esc(p.n)}</h4><p>${esc(p.d)}</p><div class="txIc">${p.a.map(id=>tIco(txA(id))).join('')}</div><p class="mt">${esc(TXF[p.f].n)} · ${p.a.map(id=>esc(txA(id).n)).join(' · ')}</p><button type="button" class="ebtn sm p" data-pk="${p.id}">Erabili proposamen hau →</button></div>`).join('')}</div>
+ <h3 style="margin-top:26px">Jarduera-familiak</h3><div class="eg">${Object.entries(D.K).map(([k,[n,c]])=>`<div class="ec" style="border-top:6px solid ${c}"><h4>${esc(n)}</h4><p class="mt">${D.A.filter(a=>a.k===k).map(a=>esc(a.n)).join(' · ')}</p></div>`).join('')}</div>
+ <h3 style="margin-top:26px">Beste helmugak</h3><div class="eg">${Object.entries(TXD).filter(([k])=>k!==TDS).map(([k,o])=>`<button type="button" class="ec s" data-td2="${k}" style="text-align:left;cursor:pointer;font:inherit;color:var(--ink);border-top:6px solid ${o.c}"><h4>${esc(o.n)} →</h4><p class="mt">${o.A.length} jarduera · ${o.P.map(p=>esc(p.n)).join(' · ')}</p></button>`).join('')}</div>
+ <p style="margin-top:20px"><button type="button" class="ebtn p" data-go="osatu">Osatu zuen eskaintza →</button></p>`};
+const tOsa=()=>{const D=DX(),S=ST(),max=TXF[S.f].s.length,mg=txMinG();
+ return `<h2>Osatu eskaintza · ${esc(D.n)}</h2><p class="sub">Lau urratsetan: nor dator, zenbat denbora, zer jarduera eta zer zerbitzu. Laburpenak ordutegi-proposamena eta eskaera prestatzen ditu.</p>
+ <section class="txS"><h3><span class="n">1</span>Adin-taldeak</h3><div class="txCh">${TXG.map(g=>`<button type="button" data-tg="${g.id}" aria-pressed="${S.g.includes(g.id)}"><b>${esc(g.n)}</b><small>${esc(g.r)}</small></button>`).join('')}</div>
+  <label class="txN">Parte-hartzaile kopurua (gutxi gorabehera) <input type="number" id="txNum" min="1" max="300" value="${S.n}" inputmode="numeric"></label></section>
+ <section class="txS"><h3><span class="n">2</span>Formatua</h3><div class="txCh">${Object.entries(TXF).map(([k,f])=>`<button type="button" data-tf="${k}" aria-pressed="${S.f===k}"><b>${esc(f.n)}</b><small>${esc(f.h)} · ${f.s.length} jarduera arte</small></button>`).join('')}</div></section>
+ <section class="txS"><h3><span class="n">3</span>Jarduerak <small class="mt">${S.a.length}/${max} aukeratuta</small></h3>
+  ${Object.entries(D.K).map(([k,[n,c]])=>`<h4 class="txK" style="--c:${c}">${esc(n)}</h4><div class="txL">${D.A.filter(a=>a.k===k).map(a=>{const on=S.a.includes(a.id),lo=a.min>mg&&S.g.length;return `<button type="button" class="txAc${on?' on':''}" data-ta="${a.id}" aria-pressed="${on}" style="--c:${c}">${tIco(a,c)}<span><b>${esc(a.n)}</b><small>${esc(a.dur)} · ${esc(tMin(a))}</small>${lo?`<small class="txW">Talde txikienentzat ez: ordezko jarduera izango dute</small>`:''}</span><i aria-hidden="true">${on?'✓':'+'}</i></button>`}).join('')}</div>`).join('')}
   <p class="gfb" id="txMsg" aria-live="polite"></p></section>
- <section class="txS"><h3><span class="n">4</span>Zerbitzu osagarriak</h3><div class="txCh">${TXX.map(([k,n])=>`<button type="button" data-tx="${k}" aria-pressed="${TXS.x.includes(k)}"><b>${esc(n)}</b></button>`).join('')}</div>
-  <label class="txN" style="display:block">Bezeroa edo guraso elkartea <input type="text" id="txIz" value="${esc(TXS.iz)}" maxlength="80" placeholder="Adib.: Herriko guraso elkartea"></label></section>
+ <section class="txS"><h3><span class="n">4</span>Zerbitzu osagarriak</h3><div class="txCh">${D.X.map(([k,n])=>`<button type="button" data-tx="${k}" aria-pressed="${S.x.includes(k)}"><b>${esc(n)}</b></button>`).join('')}</div>
+  <label class="txN" style="display:block">Bezeroa edo guraso elkartea <input type="text" id="txIz" value="${esc(S.iz)}" maxlength="80" placeholder="Adib.: Herriko guraso elkartea"></label></section>
  <section class="txS txSum" id="txSum">${tSum()}</section>`};
-const tSched=()=>{const F=TXF[TXS.f],mg=txMinG();const L=TXS.a.map(txA).filter(Boolean);const ura=L.filter(a=>a.k==='ura'),bes=L.filter(a=>a.k!=='ura');const ord=[...ura,...bes];
- return F.s.map((t,i)=>{const a=ord[i];if(!a)return [t,null,''];let note='';if(a.min>mg&&TXS.g.length){const al=txA(a.alt)||txA('hondo');note=`${TXG.filter((g,gi)=>TXS.g.includes(g.id)&&gi<a.min).map(g=>g.n).join(', ')}: ${al.n}`}return [t,a,note]})};
-const tSum=()=>{const F=TXF[TXS.f];const sc=tSched();const gs=TXG.filter(g=>TXS.g.includes(g.id));
- const warn=[];if(!gs.length)warn.push('Aukeratu adin-talde bat gutxienez.');if(!TXS.a.length)warn.push('Aukeratu jarduera bat gutxienez.');
- if(TXS.a.some(id=>txA(id).ur))warn.push('Uretako jarduerak daude: familiei igeriketa-maila eta baimena eskatuko zaizkie.');
- if(TXS.a.includes('dive'))warn.push('Urpekaritza-bataiatzea: hornitzaile ziurtatua, osasun-galdetegia eta baimen berezia behar dira.');
- if(TXS.a.some(id=>txA(id).k==='ura')&&!TXS.x.includes('bplan'))warn.push('Gomendioa: gehitu B plana lehorrean, itsasoaren egoeraren arabera.');
+const tSched=()=>{const D=DX(),S=ST(),F=TXF[S.f],mg=txMinG();const L=S.a.map(txA).filter(Boolean);const ord=[...L.filter(a=>a.k===D.first),...L.filter(a=>a.k!==D.first)];
+ return F.s.map((t,i)=>{const a=ord[i];if(!a)return [t,null,''];let note='';if(a.min>mg&&S.g.length){let al=txA(a.alt);while(al&&al.min>mg)al=txA(al.alt);al=al||D.A.find(x=>x.min===0&&x.k!==D.first)||D.A.find(x=>x.min===0);note=`${TXG.filter((g,gi)=>S.g.includes(g.id)&&gi<a.min).map(g=>g.n).join(', ')}: ${al.n}`}return [t,a,note]})};
+const tWarn=()=>{const D=DX(),S=ST(),w=[];if(!S.g.length)w.push('Aukeratu adin-talde bat gutxienez.');if(!S.a.length)w.push('Aukeratu jarduera bat gutxienez.');
+ if(TDS==='hondartza'){if(S.a.some(id=>txA(id).ur))w.push('Uretako jarduerak daude: familiei igeriketa-maila eta baimena eskatuko zaizkie.');if(S.a.includes('dive'))w.push('Urpekaritza-bataiatzea: hornitzaile ziurtatua, osasun-galdetegia eta baimen berezia behar dira.')}
+ if(TDS==='abentura'&&S.a.some(id=>txA(id).hgt))w.push('Zuhaitz-zirkuituak: egiaztatu parkearekin adin, altuera eta pisu minimoak talde bakoitzeko.');
+ if(S.a.some(id=>txA(id).k===D.first)&&!S.x.includes('bplan'))w.push('Gomendioa: gehitu B plana, eguraldi txarrerako.');return w};
+const tSum=()=>{const D=DX(),S=ST(),F=TXF[S.f];const sc=tSched();const gs=TXG.filter(g=>S.g.includes(g.id));const warn=tWarn();
  return `<h3><span class="n">5</span>Laburpena eta eskaera</h3>
- <div class="txSg"><div><span class="mt">Bezeroa</span><b>${esc(TXS.iz||'—')}</b></div><div><span class="mt">Taldeak</span><b>${gs.map(g=>esc(g.n)).join(', ')||'—'}</b></div><div><span class="mt">Parte-hartzaileak</span><b>${TXS.n||'—'}</b></div><div><span class="mt">Formatua</span><b>${esc(F.n)}</b></div></div>
+ <div class="txSg"><div><span class="mt">Helmuga</span><b>${esc(D.n)}</b></div><div><span class="mt">Bezeroa</span><b>${esc(S.iz||'—')}</b></div><div><span class="mt">Taldeak</span><b>${gs.map(g=>esc(g.n)).join(', ')||'—'}</b></div><div><span class="mt">Parte-hartzaileak</span><b>${S.n||'—'}</b></div><div><span class="mt">Formatua</span><b>${esc(F.n)}</b></div></div>
  <ol class="txT">${sc.map(([t,a,no])=>`<li><time>${esc(t)}</time><div>${a?`<b>${esc(a.n)}</b> <small class="mt">${esc(a.dur)}</small>${no?`<br><small>${esc(no)}</small>`:''}`:'<span class="mt">Libre: jolas librea edo atsedena</span>'}</div></li>`).join('')}</ol>
- <p class="mt">${esc(F.x)}. Uretako jarduerak marearen eta uhinen arabera ordenatuko dira.</p>
- ${TXS.x.length?`<p><b>Zerbitzuak:</b> ${TXX.filter(([k])=>TXS.x.includes(k)).map(([,n])=>esc(n)).join(' · ')}</p>`:''}
+ <p class="mt">${esc(F.x)}. ${TDS==='hondartza'?'Uretako jarduerak marearen eta uhinen arabera ordenatuko dira.':'Zirkuituak eta lurreko jarduerak txandaka antolatuko dira, talde bakoitzak denetik egin dezan.'}</p>
+ ${S.x.length?`<p><b>Zerbitzuak:</b> ${D.X.filter(([k])=>S.x.includes(k)).map(([,n])=>esc(n)).join(' · ')}</p>`:''}
  ${warn.length?`<div class="note">${warn.map(esc).join('<br>')}</div>`:''}
  <p class="mt">Prezioa eta data hornitzailearekin adosten dira, taldearen tamainaren eta zerbitzuen arabera.</p>
  <div class="rw" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="ebtn p" data-tcopy="1">Kopiatu eskaera (testua)</button><button type="button" class="ebtn" data-tprint="1">Inprimatu edo gorde PDF gisa</button><button type="button" class="ebtn" data-treset="1">Hasi berriro</button><span class="mt" id="txCm" aria-live="polite"></span></div>`};
-const tText=()=>{const F=TXF[TXS.f];const gs=TXG.filter(g=>TXS.g.includes(g.id));let t=`TXANGO-ESKAERA · Ludoteka anitza\nBezeroa: ${TXS.iz||'—'}\nTaldeak: ${gs.map(g=>g.n+' ('+g.r+')').join(', ')||'—'}\nParte-hartzaileak: ${TXS.n}\nFormatua: ${F.n} (${F.h})\n\nOrdutegi-proposamena:\n`;
+const tText=()=>{const D=DX(),S=ST(),F=TXF[S.f];const gs=TXG.filter(g=>S.g.includes(g.id));let t=`TXANGO-ESKAERA · Ludoteka anitza\nHelmuga: ${D.n}\nBezeroa: ${S.iz||'—'}\nTaldeak: ${gs.map(g=>g.n+' ('+g.r+')').join(', ')||'—'}\nParte-hartzaileak: ${S.n}\nFormatua: ${F.n} (${F.h})\n\nOrdutegi-proposamena:\n`;
  tSched().forEach(([s,a,no])=>{t+=`- ${s}: ${a?a.n+' ('+a.dur+')':'libre'}${no?' — '+no:''}\n`});t+=`${F.x}\n`;
- if(TXS.x.length)t+='\nZerbitzuak: '+TXX.filter(([k])=>TXS.x.includes(k)).map(([,n])=>n).join(', ')+'\n';
- t+='\nOharrak: uretako jarduerak monitore tituludunekin eta asegurudun hornitzaileekin; familien baimena eta igeriketa-maila; B plana eguraldiaren arabera. Prezioa eta data hornitzailearekin adostekoak.';return t};
-const tJar=()=>`<h2>Jarduerak</h2><p class="sub">Jarduera bakoitzaren deskribapena, helburuak eta segurtasun-baldintzak. Iraupenak orientagarriak dira.</p>
- ${Object.entries(TXK).map(([k,[n,c]])=>`<h3 style="margin-top:22px">${esc(n)}</h3><div class="eg">${TXA.filter(a=>a.k===k).map(a=>`<div class="ec txJ" style="border-top:6px solid ${c}"><div class="txJh">${tIco(a,c)}<div><h4>${esc(a.n)}</h4><p class="mt">${esc(a.dur)} · ${esc(tMin(a))}</p></div></div><p>${esc(a.d)}</p><ul>${a.hel.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="mt"><b>Segurtasuna:</b> ${esc(a.seg)}</p><button type="button" class="ebtn sm" data-ta2="${a.id}">${TXS.a.includes(a.id)?'✓ Eskaintzan':'+ Gehitu eskaintzara'}</button></div>`).join('')}</div>`).join('')}`;
-const tSeg=()=>`<h2>Segurtasuna</h2><p class="sub">Itsasoa ingurune aberatsa eta aldakorra da. Baldintza hauek ez dira aukerakoak.</p><div class="eg">${TXSEG.map(([t,d])=>`<div class="ec"><h4>${esc(t)}</h4><p>${esc(d)}</p></div>`).join('')}</div>
- <h3 style="margin-top:24px">Adin-taldeak eta ratioak</h3><div style="overflow-x:auto"><table class="ptab"><thead><tr><th>Taldea</th><th>Adina</th><th>Ratioa lehorrean</th><th>Uretako jarduerak</th></tr></thead><tbody>${TXG.map((g,i)=>`<tr><td><b>${esc(g.n)}</b></td><td>${esc(g.r)}</td><td>${esc(g.ratio)}</td><td>${esc(TXA.filter(a=>a.k==='ura'&&a.min<=i).map(a=>a.n).join(', ')||'Ur txikietako jolasak sorosleekin bakarrik')}</td></tr>`).join('')}</tbody></table></div>
- <p class="mt" style="margin-top:10px">Adin-mugak orientagarriak dira; hornitzaileek eta legeriak beren baldintzak dituzte. Egiaztatu beti hornitzailearekin.</p>`;
-const tAnt=()=>`<h2>Antolaketa eta familiak</h2><div class="eg">
- <div class="ec"><h4>Aurretik</h4><ul><li>Data eta B data aukeratu (ekaina–iraila, marea-taulari begira).</li><li>Hornitzaileak eta aseguruak baieztatu.</li><li>Familien baimenak, osasun-fitxak eta igeriketa-maila bildu.</li><li>Autobusa eta bazkaria erreserbatu.</li></ul></div>
- <div class="ec"><h4>Egunean bertan</h4><ul><li>Iritsiera eta zerrenda; taldeak eta koloreak (kamisetak edo zintak).</li><li>Segurtasun-azalpena: banderak, mugak eta biltzeko lekua.</li><li>Ura, krema eta itzala ordu oro.</li><li>Uretako jardueren ondoren, aldagelak eta arropa lehorra.</li></ul></div>
- <div class="ec"><h4>Familientzat: zer eraman</h4><ul><li>Bainujantzia jantzita, eskuoihala eta arropa lehorra.</li><li>Eguzki-krema, kapela eta eguzkitako betaurrekoak.</li><li>Ur-botila eta hamaiketakoa (eta bazkaria, behar bada).</li><li>Uretako oinetakoak edo sandalia itxiak.</li></ul></div>
- <div class="ec"><h4>Ondoren</h4><ul><li>Familiei laburpena eta argazkiak (baimenekin).</li><li>Haurren balorazioa: zer gustatu zaie eta zer ikasi dute.</li><li>Ludotekan jarraipena: Kometa, Natura edo Biodibertsitate tailerrak.</li></ul></div></div>`;
-const tPrint=()=>{const F=TXF[TXS.f];const gs=TXG.filter(g=>TXS.g.includes(g.id));printHTML(`<h1>Txango-eskaera</h1><p class="pk">Ludoteka anitza · ${esc(TXS.iz||'Bezeroa: ____________')}</p><table><tbody><tr><td><b>Taldeak</b></td><td>${gs.map(g=>esc(g.n+' ('+g.r+')')).join(', ')}</td></tr><tr><td><b>Parte-hartzaileak</b></td><td>${TXS.n}</td></tr><tr><td><b>Formatua</b></td><td>${esc(F.n)} · ${esc(F.h)}</td></tr><tr><td><b>Zerbitzuak</b></td><td>${TXX.filter(([k])=>TXS.x.includes(k)).map(([,n])=>esc(n)).join(', ')||'—'}</td></tr></tbody></table><h2>Ordutegi-proposamena</h2><table><tbody>${tSched().map(([s,a,no])=>`<tr><td style="width:120pt">${esc(s)}</td><td>${a?`<b>${esc(a.n)}</b> (${esc(a.dur)})<br><small>${esc(a.d)}</small>${no?`<br><small>${esc(no)}</small>`:''}`:'Libre'}</td></tr>`).join('')}</tbody></table><p>${esc(F.x)}.</p><h2>Segurtasuna</h2><ul>${TXSEG.slice(0,6).map(([t,d])=>`<li><b>${esc(t)}:</b> ${esc(d)}</li>`).join('')}</ul><p><small>Prezioa eta data hornitzailearekin adostekoak.</small></p>`)};
+ if(S.x.length)t+='\nZerbitzuak: '+D.X.filter(([k])=>S.x.includes(k)).map(([,n])=>n).join(', ')+'\n';
+ t+='\nOharrak: jarduerak monitore tituludunekin eta asegurudun hornitzaileekin; familien baimenak eta osasun-fitxak; B plana eguraldiaren arabera. Prezioa eta data hornitzailearekin adostekoak.';return t};
+const tJar=()=>{const D=DX(),S=ST();return `<h2>Jarduerak · ${esc(D.n)}</h2><p class="sub">Jarduera bakoitzaren deskribapena, helburuak eta segurtasun-baldintzak. Iraupenak eta mugak orientagarriak dira.</p>
+ ${Object.entries(D.K).map(([k,[n,c]])=>`<h3 style="margin-top:22px">${esc(n)}</h3><div class="eg">${D.A.filter(a=>a.k===k).map(a=>`<div class="ec txJ" style="border-top:6px solid ${c}"><div class="txJh">${tIco(a,c)}<div><h4>${esc(a.n)}</h4><p class="mt">${esc(a.dur)} · ${esc(tMin(a))}</p></div></div><p>${esc(a.d)}</p><ul>${a.hel.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="mt"><b>Segurtasuna:</b> ${esc(a.seg)}</p><button type="button" class="ebtn sm" data-ta2="${a.id}">${S.a.includes(a.id)?'✓ Eskaintzan':'+ Gehitu eskaintzara'}</button></div>`).join('')}</div>`).join('')}`};
+const tSeg=()=>{const D=DX();return `<h2>Segurtasuna · ${esc(D.n)}</h2><p class="sub">Baldintza hauek ez dira aukerakoak.</p><div class="eg">${D.SEG.map(([t,d])=>`<div class="ec"><h4>${esc(t)}</h4><p>${esc(d)}</p></div>`).join('')}</div>
+ <h3 style="margin-top:24px">Adin-taldeak eta jarduerak</h3><div style="overflow-x:auto"><table class="ptab"><thead><tr><th>Taldea</th><th>Adina</th><th>Ratioa</th><th>${TDS==='hondartza'?'Uretako jarduerak':'Zuhaitzetako abentura'}</th></tr></thead><tbody>${TXG.map((g,i)=>`<tr><td><b>${esc(g.n)}</b></td><td>${esc(g.r)}</td><td>${esc(g.ratio)}</td><td>${esc(D.A.filter(a=>a.k===D.first&&a.min<=i).map(a=>a.n).join(', ')||'Lurreko jarduerak bakarrik')}</td></tr>`).join('')}</tbody></table></div>
+ <p class="mt" style="margin-top:10px">Adin-mugak orientagarriak dira; hornitzaileek eta legeriak beren baldintzak dituzte. Egiaztatu beti hornitzailearekin.</p>`};
+const tAnt=()=>`<h2>Antolaketa eta familiak · ${esc(DX().n)}</h2><div class="eg">${DX().ANT.map(([t,l])=>`<div class="ec"><h4>${esc(t)}</h4><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+const tPrint=()=>{const D=DX(),S=ST(),F=TXF[S.f];const gs=TXG.filter(g=>S.g.includes(g.id));printHTML(`<h1>Txango-eskaera · ${esc(D.n)}</h1><p class="pk">Ludoteka anitza · ${esc(S.iz||'Bezeroa: ____________')}</p><table><tbody><tr><td><b>Taldeak</b></td><td>${gs.map(g=>esc(g.n+' ('+g.r+')')).join(', ')}</td></tr><tr><td><b>Parte-hartzaileak</b></td><td>${S.n}</td></tr><tr><td><b>Formatua</b></td><td>${esc(F.n)} · ${esc(F.h)}</td></tr><tr><td><b>Zerbitzuak</b></td><td>${D.X.filter(([k])=>S.x.includes(k)).map(([,n])=>esc(n)).join(', ')||'—'}</td></tr></tbody></table><h2>Ordutegi-proposamena</h2><table><tbody>${tSched().map(([s,a,no])=>`<tr><td style="width:120pt">${esc(s)}</td><td>${a?`<b>${esc(a.n)}</b> (${esc(a.dur)})<br><small>${esc(a.d)}</small>${no?`<br><small>${esc(no)}</small>`:''}`:'Libre'}</td></tr>`).join('')}</tbody></table><p>${esc(F.x)}.</p><h2>Segurtasuna</h2><ul>${D.SEG.slice(0,6).map(([t,d])=>`<li><b>${esc(t)}:</b> ${esc(d)}</li>`).join('')}</ul><p><small>Prezioa eta data hornitzailearekin adostekoak.</small></p>`)};
 const tUpd=()=>{const s=document.getElementById('txSum');if(s)s.innerHTML=tSum()};
 document.getElementById('txaTabs').addEventListener('click',e=>{const b=e.target.closest('[data-et]');if(b)tGo(b.dataset.et)});
-document.getElementById('txaW').addEventListener('input',e=>{if(e.target.id==='txNum'){TXS.n=Math.max(1,Math.min(300,parseInt(e.target.value)||0));txSave();tUpd()}if(e.target.id==='txIz'){TXS.iz=e.target.value.slice(0,80);txSave();tUpd()}});
-document.getElementById('txaW').addEventListener('click',e=>{const t=e.target;
+document.querySelectorAll('#p-txa [data-td]').forEach(b=>b.addEventListener('click',()=>tGo(TTAB,b.dataset.td)));
+document.getElementById('txaW').addEventListener('input',e=>{const S=ST();if(e.target.id==='txNum'){S.n=Math.max(1,Math.min(300,parseInt(e.target.value)||0));txSave();tUpd()}if(e.target.id==='txIz'){S.iz=e.target.value.slice(0,80);txSave();tUpd()}});
+document.getElementById('txaW').addEventListener('click',e=>{const t=e.target,D=DX(),S=ST();
  const tog=(arr,v)=>arr.includes(v)?arr.filter(x=>x!==v):arr.concat(v);
- const pk=t.closest('[data-pk]');if(pk){const p=TXP.find(x=>x.id===pk.dataset.pk);TXS.a=p.a.slice();TXS.f=p.f;if(p.g)TXS.g=p.g.slice();txSave();tGo('osatu');return}
+ const td=t.closest('[data-td2]');if(td){tGo('hasiera',td.dataset.td2);return}
+ const pk=t.closest('[data-pk]');if(pk){const p=D.P.find(x=>x.id===pk.dataset.pk);S.a=p.a.slice();S.f=p.f;if(p.g)S.g=p.g.slice();txSave();tGo('osatu');return}
  const go=t.closest('[data-go]');if(go){tGo(go.dataset.go);return}
- const g=t.closest('[data-tg]');if(g){TXS.g=tog(TXS.g,g.dataset.tg);txSave();renderTxa();return}
- const f=t.closest('[data-tf]');if(f){TXS.f=f.dataset.tf;const m=TXF[TXS.f].s.length;if(TXS.a.length>m)TXS.a=TXS.a.slice(0,m);txSave();renderTxa();return}
- const a=t.closest('[data-ta],[data-ta2]');if(a){const id=a.dataset.ta||a.dataset.ta2;const m=TXF[TXS.f].s.length;
-  if(!TXS.a.includes(id)&&TXS.a.length>=m){const ms=document.getElementById('txMsg');if(ms)fbSet(ms,`${TXF[TXS.f].n} formatuan gehienez ${m} jarduera. Kendu bat edo aukeratu formatu luzeago bat.`,false);else{a.textContent='Beteta: '+m+' jarduera gehienez';}return}
-  TXS.a=tog(TXS.a,id);txSave();const y=window.scrollY;renderTxa();window.scrollTo(0,y);const nb=document.querySelector(`#txaW [data-ta="${id}"],#txaW [data-ta2="${id}"]`);if(nb)nb.focus({preventScroll:true});return}
- const x=t.closest('[data-tx]');if(x){TXS.x=tog(TXS.x,x.dataset.tx);txSave();const y=window.scrollY;renderTxa();window.scrollTo(0,y);return}
+ const g=t.closest('[data-tg]');if(g){S.g=tog(S.g,g.dataset.tg);txSave();const y=window.scrollY;renderTxa();window.scrollTo(0,y);return}
+ const f=t.closest('[data-tf]');if(f){S.f=f.dataset.tf;const m=TXF[S.f].s.length;if(S.a.length>m)S.a=S.a.slice(0,m);txSave();const y=window.scrollY;renderTxa();window.scrollTo(0,y);return}
+ const a=t.closest('[data-ta],[data-ta2]');if(a){const id=a.dataset.ta||a.dataset.ta2;const m=TXF[S.f].s.length;
+  if(!S.a.includes(id)&&S.a.length>=m){const ms=document.getElementById('txMsg');if(ms)fbSet(ms,`${TXF[S.f].n} formatuan gehienez ${m} jarduera. Kendu bat edo aukeratu formatu luzeago bat.`,false);else a.textContent='Beteta: '+m+' jarduera gehienez';return}
+  S.a=tog(S.a,id);txSave();const y=window.scrollY;renderTxa();window.scrollTo(0,y);const nb=document.querySelector(`#txaW [data-ta="${id}"],#txaW [data-ta2="${id}"]`);if(nb)nb.focus({preventScroll:true});return}
+ const x=t.closest('[data-tx]');if(x){S.x=tog(S.x,x.dataset.tx);txSave();const y=window.scrollY;renderTxa();window.scrollTo(0,y);return}
  if(t.closest('[data-tcopy]')){const txt=tText();const cm=document.getElementById('txCm');const ok=()=>{if(cm)cm.textContent='Kopiatuta. Itsatsi posta elektronikoan edo WhatsAppen.'};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,()=>{if(cm)cm.textContent='Ezin izan da kopiatu; erabili Inprimatu.'});else if(cm)cm.textContent='Ezin izan da kopiatu; erabili Inprimatu.';return}
  if(t.closest('[data-tprint]')){tPrint();return}
- if(t.closest('[data-treset]')){TXS={g:[],f:'egun',a:[],x:['bus','bplan'],n:25,iz:''};txSave();renderTxa();return}});
-document.getElementById('goTxa').addEventListener('click',()=>tGo('hasiera'));
+ if(t.closest('[data-treset]')){TXSS[TDS]=Object.assign(TXDEF(),{g:[]});txSave();renderTxa();return}});
+document.getElementById('goTxa').addEventListener('click',()=>tGo('hasiera','hondartza'));
 
 const route=()=>{const h=location.hash.slice(1);if(RO&&!h.startsWith('ikusi-'))exitRO();document.getElementById('p-eli').hidden=true;document.getElementById('p-irak').hidden=true;document.getElementById('p-txa').hidden=true;document.getElementById('goEli').removeAttribute('aria-current');document.getElementById('goTxa').removeAttribute('aria-current');if(h==='erlaitza-elikadura'){location.replace('#elikadura');return}if(h==='erlaitza-irakurketa'){location.replace('#irakurketa');return}if(h==='elikadura'||h.startsWith('elikadura-')){showEli(h);return}if(h==='irakurketa'||h.startsWith('irakurketa-')){showIrak(h);return}if(h==='txangoak'||h.startsWith('txangoak-')){showTxa(h);return}if(h==='admin'){showAdmin()}else if(h==='programa'||IDRE.test(h)){showProg()}else if(h.startsWith('ikusi-')){openRO(h.slice(6))}else if(h.startsWith('arloa-')&&K[h.slice(6)]){show(null,h.slice(6))}else if(h.startsWith('erlaitza-')&&EK[h.slice(9)]){show(null,'',h.slice(9))}else if(h.startsWith('udalekua-')&&UDA.plans.some(p=>p.id===h.slice(9))){show(null,'','udalekuak',h.slice(9))}else show(W.some(w=>w.id===h)?h:null)};
 window.addEventListener('hashchange',route);
